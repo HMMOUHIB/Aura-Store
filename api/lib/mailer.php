@@ -5,13 +5,17 @@
      MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM, MAIL_FROM_NAME
    Set MAIL_ENABLED=false to run without email: accounts are then created
    without a code, and password reset by email is switched off.
+   On hosts that block SMTP ports (Render's free tier), set BREVO_API_KEY
+   instead: the same email then goes out through Brevo's HTTPS API, from
+   MAIL_FROM (a sender verified in Brevo).
    ===================================================================== */
 
 use PHPMailer\PHPMailer\PHPMailer;
 
 function mail_enabled(): bool
 {
-    return env('MAIL_ENABLED', 'true') !== 'false' && env('MAIL_USERNAME') && env('MAIL_PASSWORD');
+    if (env('MAIL_ENABLED', 'true') === 'false') return false;
+    return env('BREVO_API_KEY') || (env('MAIL_USERNAME') && env('MAIL_PASSWORD'));
 }
 
 /**
@@ -22,9 +26,11 @@ function mail_enabled(): bool
 function send_code_email(string $to, string $name, string $code, string $purpose): bool
 {
     if (!mail_enabled()) return false;
-    require_once AURA_ROOT . '/vendor/autoload.php';
-
     $subjects = ['verify' => 'AURA STORE — Verification Code', 'reset' => 'AURA STORE — Reset Code'];
+    $text = "Hello {$name}, your AURA STORE code is: {$code} — expires in 10 minutes.";
+    if (env('BREVO_API_KEY')) return send_via_brevo($to, $name, $subjects[$purpose], code_email_html($name, $code, $purpose), $text);
+
+    require_once AURA_ROOT . '/vendor/autoload.php';
 
     $mail = new PHPMailer(true);
     try {
@@ -42,13 +48,39 @@ function send_code_email(string $to, string $name, string $code, string $purpose
         $mail->isHTML(true);
         $mail->Subject = $subjects[$purpose];
         $mail->Body = code_email_html($name, $code, $purpose);
-        $mail->AltBody = "Hello {$name}, your AURA STORE code is: {$code} — expires in 10 minutes.";
+        $mail->AltBody = $text;
         $mail->send();
         return true;
     } catch (Throwable $e) {
         error_log('[aura mail] ' . $mail->ErrorInfo);
         return false;
     }
+}
+
+/** The same email through Brevo's transactional API (HTTPS, port 443). */
+function send_via_brevo(string $to, string $name, string $subject, string $html, string $text): bool
+{
+    $payload = [
+        'sender' => ['email' => env('MAIL_FROM', (string)env('MAIL_USERNAME')), 'name' => env('MAIL_FROM_NAME', 'Aura Store')],
+        'to' => [['email' => $to, 'name' => $name]],
+        'subject' => $subject,
+        'htmlContent' => $html,
+        'textContent' => $text,
+    ];
+    $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ['api-key: ' . env('BREVO_API_KEY'), 'Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
+    ]);
+    $body = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($status >= 200 && $status < 300) return true;
+    error_log("[aura mail] brevo HTTP $status: " . mb_substr((string)$body, 0, 300));
+    return false;
 }
 
 /** The code email's HTML: Hamzaoui Mouhib's original AURA STORE template. */

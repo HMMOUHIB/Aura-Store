@@ -1,0 +1,22 @@
+# Only what the running store needs goes into the image
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+.vscode
+node_modules
+**/__pycache__
+
+# front-end source: the image serves the build in dist/
+web
+vite.config.js
+eslint.config.js
+package.json
+package-lock.json
+
+# presentation material and docs
+showcase
+docs
+*.md
+render.yaml

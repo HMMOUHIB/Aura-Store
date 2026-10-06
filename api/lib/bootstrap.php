@@ -47,12 +47,23 @@ function db(): PDO
     $host = env('DB_HOST', 'localhost');
     $port = env('DB_PORT', '3306');
     $name = env('DB_NAME', 'aura_store');
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ];
+    // a hosted database (Aiven) is reached over verified TLS: DB_SSL_CA is its CA file, or the PEM text itself
+    if ($ca = env('DB_SSL_CA')) {
+        if (str_starts_with(ltrim($ca), '-----BEGIN')) {
+            $file = sys_get_temp_dir() . '/aura-db-ca.pem';
+            if (!is_file($file) || file_get_contents($file) !== $ca) file_put_contents($file, $ca);
+            $ca = $file;
+        }
+        $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
     try {
-        $pdo = new PDO("mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4", env('DB_USER', 'root'), env('DB_PASSWORD', ''), [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        $pdo = new PDO("mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4", env('DB_USER', 'root'), env('DB_PASSWORD', ''), $options);
     } catch (PDOException $e) {
         error_log('[aura api] database: ' . $e->getMessage());
         json_out(['ok' => false, 'error' => 'The store database is offline. Start MySQL and try again.', 'code' => 'db_offline'], 503);

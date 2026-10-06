@@ -1,0 +1,44 @@
+# Render Blueprint: one Docker web service (Apache + PHP + the assistant), database on Aiven for MySQL.
+# Values marked sync: false are asked for when the Blueprint is created; they never live in the repo.
+services:
+  - type: web
+    name: aura-store
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # Aiven for MySQL (Overview page of the service)
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        value: defaultdb
+      - key: DB_USER
+        value: avnadmin
+      - key: DB_PASSWORD
+        sync: false
+      # Aiven's CA certificate, added as a Secret File named aiven-ca.pem
+      - key: DB_SSL_CA
+        value: /etc/secrets/aiven-ca.pem
+
+      - key: STORE_MANAGER_EMAIL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Africa/Tunis
+
+      # Render's free tier blocks SMTP: accounts are created without an email code
+      # until BREVO_API_KEY and MAIL_FROM are set and MAIL_ENABLED is switched to true
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: MAIL_FROM_NAME
+        value: Aura Store
+
+      # the assistant service, started inside the same container
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CHATBOT_SECRET
+        generateValue: true
