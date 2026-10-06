@@ -10,13 +10,14 @@ services:
     healthCheckPath: /
     autoDeploy: true
     envVars:
-      # Aiven for MySQL (Overview page of the service)
+      # Aiven for MySQL (Overview page of the service). Aura Store keeps its tables in its own
+      # database, so it can share a MySQL service with another project.
       - key: DB_HOST
         sync: false
       - key: DB_PORT
         sync: false
       - key: DB_NAME
-        value: defaultdb
+        value: aura_store
       - key: DB_USER
         value: avnadmin
       - key: DB_PASSWORD
