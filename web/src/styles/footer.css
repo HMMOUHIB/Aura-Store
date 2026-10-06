@@ -1,0 +1,104 @@
+/* =====================================================================
+   Footer — the closing scene: perks, a call to stay, links, and the
+   wordmark rising from behind the hero's teal peaks.
+   ===================================================================== */
+.site-footer.ft { position: relative; z-index: 1; margin-top: clamp(48px, 8vh, 96px); padding: 0; border: 0; background: none; overflow: hidden; backdrop-filter: none; }
+
+/* perks strip */
+.ft-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-block: 8px 28px; }
+@media (min-width: 900px) { .ft-perks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ft-perk {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.035); color: rgba(255, 255, 255, 0.82); font-size: 0.84rem; line-height: 1.3;
+}
+.ft-perk svg { flex: none; color: #fff; }
+
+/* main: call to action + links */
+.ft-main { display: grid; gap: clamp(36px, 5vw, 72px); padding-block: clamp(36px, 6vh, 64px); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+@media (min-width: 1024px) { .ft-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; } }
+.ft-cta { display: grid; gap: 18px; align-content: start; }
+.ft-cta-title {
+  margin: 0; font-size: clamp(2.3rem, 4.8vw, 5rem); font-weight: 820; font-stretch: 125%; letter-spacing: 0.03em; line-height: 0.95; text-transform: uppercase;
+  background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ft-cta-text { margin: 0; max-width: 44ch; color: rgba(255, 255, 255, 0.7); font-size: 0.98rem; line-height: 1.6; }
+.ft-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.ft-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+  color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.03);
+  transition: background-color var(--dur-std) var(--ease-out), color var(--dur-std) var(--ease-out), transform var(--dur-micro);
+}
+.ft-pill:hover { background: #fff; color: var(--night); }
+.ft-pill:active { transform: scale(0.97); }
+.ft-pill--solid { background: #fff; color: var(--night); border-color: #fff; }
+.ft-pill--solid:hover { background: transparent; color: #fff; }
+
+.ft-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+@media (min-width: 640px) { .ft-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ft-h { margin: 0 0 14px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.ft-cols ul { display: grid; gap: 10px; }
+.ft-cols a, .ft-linkbtn {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0; color: rgba(255, 255, 255, 0.78); font-size: 0.92rem; text-align: left;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color var(--dur-micro), background-size 0.35s var(--ease-out);
+}
+.ft-cols a:hover, .ft-linkbtn:hover, .ft-cols a:focus-visible, .ft-linkbtn:focus-visible { color: #fff; background-size: 100% 1px; }
+.ft-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+
+/* the scene */
+.ft-scene { position: relative; height: clamp(190px, 22vw, 400px); margin-top: clamp(8px, 2vh, 24px); isolation: isolate; }
+.ft-mark { position: absolute; left: 0; right: 0; bottom: 14%; z-index: 1; display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 18px); will-change: transform; }
+.ft-scene::before { /* a low glow behind the wordmark */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(60% 70% at 50% 85%, rgba(78, 160, 186, 0.3), transparent 70%);
+}
+.ft-word {
+  margin: 0; display: flex; justify-content: center; white-space: nowrap;
+  font-size: clamp(2.2rem, 9.2vw, 11rem); font-weight: 900; font-stretch: 125%; letter-spacing: 0.01em; line-height: 0.8; text-transform: uppercase;
+  will-change: transform;
+}
+.ft-ch {
+  display: inline-block; background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45)); transition: transform 0.6s var(--ease-out);
+}
+.ft-word:hover .ft-ch { transform: translateY(-4%); transition-delay: calc(var(--i) * 30ms); }
+.ft-est {
+  margin: 0; text-align: center;
+  font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 800; font-stretch: 125%; letter-spacing: 0.4em; text-transform: uppercase;
+  color: #ff2020; text-shadow: 0 0 14px rgba(255, 30, 30, 0.6), 0 0 40px rgba(255, 20, 20, 0.35);
+}
+/* the far ridge stands behind the wordmark; the near peaks overlap its ends */
+.ft-peaks { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; }
+.ft-mtn { position: absolute; bottom: -1px; z-index: 2; height: auto; filter: brightness(0.85) contrast(1.08); }
+.ft-mtn--back { z-index: 0; left: 50%; width: 66vw; transform: translateX(-50%); filter: brightness(0.45) contrast(1.05); }
+.ft-mtn--left { left: -9vw; width: 34vw; }
+.ft-mtn--right { right: -10vw; width: 33vw; transform: scaleX(-1); }
+.ft-cloud { position: absolute; z-index: 3; bottom: 4%; pointer-events: none; opacity: 0.9; }
+.ft-cloud--l { left: -6vw; width: clamp(150px, 20vw, 380px); }
+.ft-cloud--r { right: -7vw; width: clamp(160px, 22vw, 420px); bottom: 10%; }
+.ft-scene::after { /* the peaks settle into the bar below */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(3, 6, 8, 0.92));
+}
+
+/* bottom bar */
+.ft-bar { position: relative; z-index: 5; background: rgba(3, 6, 8, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.ft-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 16px; }
+/* leave the corner to the floating assistant pill */
+@media (min-width: 768px) { .ft-bar-in { padding-right: max(var(--gutter), 210px); } }
+@media (max-width: 767px) { .ft-bar-in { padding-bottom: 80px; } }
+.ft-copy, .ft-credit { font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
+.ft-credit { flex: 1; text-align: center; }
+.ft-top {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); transition: background-color var(--dur-micro), color var(--dur-micro);
+}
+.ft-top:hover { background: #fff; color: var(--night); }
+@media (max-width: 767px) {
+  .ft-credit { flex-basis: 100%; order: 3; text-align: left; }
+  .ft-scene { height: 44vw; }
+  .ft-word { font-size: 9.6vw; }
+  .ft-mtn--back { width: 120vw; }
+  .ft-mtn--left { width: 64vw; left: -18vw; }
+  .ft-mtn--right { width: 60vw; right: -20vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ft-word:hover .ft-ch { transform: none; } }

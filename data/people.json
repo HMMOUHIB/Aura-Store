@@ -1,0 +1,104 @@
+{
+  "_note": "Fictional people for the demo data loader. Names are common given names and surnames combined at random; emails use the reserved example.* domains (RFC 2606) so no real inbox can match.",
+  "countries": [
+    {
+      "name": "France", "weight": 24, "postal": "#####",
+      "cities": [["Paris", 40], ["Lyon", 12], ["Marseille", 10], ["Bordeaux", 8], ["Lille", 7], ["Nantes", 6], ["Toulouse", 7], ["Montpellier", 5], ["Strasbourg", 5]],
+      "streets": ["Rue des Ateliers", "Rue de la Roquette", "Boulevard Voltaire", "Rue Oberkampf", "Rue Saint-Maur", "Avenue Jean Jaurès", "Rue de Charonne", "Quai de Valmy", "Rue Paradis", "Cours Lafayette"],
+      "first": ["Léa", "Camille", "Inès", "Manon", "Chloé", "Jade", "Louise", "Zoé", "Margaux", "Anaïs", "Élise", "Clara", "Lucas", "Hugo", "Louis", "Nathan", "Théo", "Arthur", "Jules", "Maël", "Adam", "Yanis", "Rayan", "Sacha", "Clément", "Mathis"],
+      "last": ["Martin", "Bernard", "Dubois", "Lefèvre", "Moreau", "Laurent", "Girard", "Roux", "Fournier", "Morel", "Garnier", "Chevalier", "Perrin", "Lambert", "Fontaine", "Rousseau", "Mercier", "Blanchard", "Gauthier", "Faure", "Benali", "Nguyen"]
+    },
+    {
+      "name": "Tunisia", "weight": 14, "postal": "####",
+      "cities": [["Tunis", 40], ["La Marsa", 14], ["Ariana", 10], ["Sousse", 12], ["Sfax", 10], ["Nabeul", 6], ["Monastir", 5], ["Bizerte", 4]],
+      "streets": ["Rue de Marseille", "Avenue de Paris", "Rue d'Espagne", "Rue Ibn Khaldoun", "Avenue de la Liberté", "Rue du Lac Biwa", "Rue Hédi Nouira", "Avenue Taïeb Mhiri", "Rue de Carthage"],
+      "first": ["Yasmine", "Mariem", "Rania", "Ines", "Amira", "Salma", "Nour", "Eya", "Sarra", "Lina", "Youssef", "Aziz", "Skander", "Rayen", "Omar", "Ahmed", "Wassim", "Malek", "Firas", "Mehdi", "Iheb", "Seif"],
+      "last": ["Ben Ali", "Trabelsi", "Jebali", "Gharbi", "Haddad", "Mansour", "Ayari", "Khelifi", "Chaabane", "Hammami", "Saidi", "Mejri", "Ben Salem", "Dridi", "Zouari", "Karoui", "Ferchichi", "Belhadj", "Sassi", "Bouzid"]
+    },
+    {
+      "name": "Germany", "weight": 12, "postal": "#####",
+      "cities": [["Berlin", 30], ["Hamburg", 14], ["Munich", 14], ["Cologne", 10], ["Frankfurt", 9], ["Düsseldorf", 7], ["Leipzig", 8], ["Stuttgart", 6]],
+      "streets": ["Oranienstraße", "Kastanienallee", "Torstraße", "Schanzenstraße", "Weserstraße", "Brunnenstraße", "Ehrenstraße", "Gärtnerplatz", "Karl-Liebknecht-Straße"],
+      "first": ["Lena", "Mia", "Hannah", "Emilia", "Lina", "Clara", "Marie", "Paul", "Leon", "Finn", "Jonas", "Elias", "Noah", "Felix", "Maximilian", "Luis", "Ben", "Emil", "Mats", "Ida"],
+      "last": ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Hoffmann", "Koch", "Richter", "Wolf", "Krüger", "Neumann", "Braun", "Zimmermann", "Yilmaz", "Kaya"]
+    },
+    {
+      "name": "Netherlands", "weight": 8, "postal": "#### @@",
+      "cities": [["Amsterdam", 40], ["Rotterdam", 20], ["Utrecht", 15], ["The Hague", 12], ["Eindhoven", 8]],
+      "streets": ["Haarlemmerstraat", "Ferdinand Bolstraat", "Witte de Withstraat", "Oudegracht", "Westerstraat", "Javastraat", "Nieuwe Binnenweg"],
+      "first": ["Sanne", "Fleur", "Noor", "Julia", "Femke", "Lotte", "Daan", "Sem", "Lars", "Bram", "Thijs", "Jesse", "Milan", "Ruben"],
+      "last": ["de Vries", "Jansen", "van Dijk", "Bakker", "Visser", "Smit", "Meijer", "de Boer", "Mulder", "Bos", "Vos", "Peters", "Hendriks"]
+    },
+    {
+      "name": "Italy", "weight": 8, "postal": "#####",
+      "cities": [["Milan", 35], ["Rome", 22], ["Turin", 12], ["Bologna", 10], ["Florence", 10], ["Naples", 8]],
+      "streets": ["Via Tortona", "Corso Como", "Via del Pigneto", "Via San Vitale", "Via dei Serragli", "Corso Buenos Aires", "Via Po", "Via Toledo"],
+      "first": ["Giulia", "Sofia", "Aurora", "Alice", "Martina", "Chiara", "Ginevra", "Leonardo", "Francesco", "Lorenzo", "Matteo", "Alessandro", "Tommaso", "Riccardo", "Gabriele", "Edoardo"],
+      "last": ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "De Luca", "Marchetti", "Fontana"]
+    },
+    {
+      "name": "Spain", "weight": 8, "postal": "#####",
+      "cities": [["Madrid", 34], ["Barcelona", 30], ["Valencia", 12], ["Seville", 9], ["Bilbao", 8], ["Málaga", 7]],
+      "streets": ["Calle de Fuencarral", "Carrer de Verdi", "Calle del Pez", "Carrer de Blai", "Calle Ruzafa", "Calle Feria", "Calle Ledesma", "Carrer d'Enric Granados"],
+      "first": ["Lucía", "Martina", "Paula", "Daniela", "Carla", "Alba", "Sara", "Hugo", "Mateo", "Pablo", "Álvaro", "Leo", "Adrián", "Marcos", "Iker", "Nil"],
+      "last": ["García", "Fernández", "González", "Rodríguez", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Navarro", "Torres", "Ramos", "Ortega", "Vidal"]
+    },
+    {
+      "name": "Belgium", "weight": 6, "postal": "####",
+      "cities": [["Brussels", 40], ["Antwerp", 30], ["Ghent", 20], ["Liège", 10]],
+      "streets": ["Rue Antoine Dansaert", "Kammenstraat", "Rue de Flandre", "Vrijdagmarkt", "Chaussée de Charleroi", "Nationalestraat"],
+      "first": ["Louise", "Elena", "Nore", "Lotte", "Lien", "Juliette", "Noah", "Arthur", "Victor", "Wout", "Jules", "Mathis"],
+      "last": ["Peeters", "Janssens", "Maes", "Jacobs", "Mertens", "Willems", "Claes", "Goossens", "Wouters", "De Smet", "Dubois", "Lambert"]
+    },
+    {
+      "name": "Portugal", "weight": 5, "postal": "####-###",
+      "cities": [["Lisbon", 50], ["Porto", 35], ["Braga", 8], ["Coimbra", 7]],
+      "streets": ["Rua da Rosa", "Rua de Cedofeita", "Rua do Almada", "Avenida da Liberdade", "Rua das Flores", "Rua Garrett"],
+      "first": ["Beatriz", "Matilde", "Leonor", "Carolina", "Inês", "Francisca", "Santiago", "Afonso", "Tomás", "Duarte", "Rodrigo", "Gonçalo"],
+      "last": ["Silva", "Santos", "Ferreira", "Pereira", "Oliveira", "Costa", "Rodrigues", "Martins", "Sousa", "Fernandes", "Gomes"]
+    },
+    {
+      "name": "Morocco", "weight": 4, "postal": "#####",
+      "cities": [["Casablanca", 45], ["Marrakech", 20], ["Rabat", 22], ["Tangier", 13]],
+      "streets": ["Boulevard d'Anfa", "Rue Tahar Sebti", "Avenue Mohammed V", "Rue de la Liberté", "Boulevard Zerktouni"],
+      "first": ["Salma", "Imane", "Kenza", "Ghita", "Yasmine", "Hiba", "Othmane", "Anas", "Ilyas", "Reda", "Ayoub", "Hamza"],
+      "last": ["El Amrani", "Benjelloun", "Alaoui", "Bennani", "Tazi", "El Idrissi", "Chraibi", "Berrada", "Lahlou", "Fassi"]
+    },
+    {
+      "name": "Switzerland", "weight": 3, "postal": "####",
+      "cities": [["Zurich", 45], ["Geneva", 30], ["Basel", 15], ["Lausanne", 10]],
+      "streets": ["Langstrasse", "Rue de Carouge", "Josefstrasse", "Feldbergstrasse", "Rue du Simplon"],
+      "first": ["Lara", "Nina", "Elin", "Mila", "Noah", "Luca", "Levin", "Nico", "Gian"],
+      "last": ["Meier", "Keller", "Huber", "Brunner", "Baumann", "Gerber", "Frei", "Moser", "Favre"]
+    },
+    {
+      "name": "Austria", "weight": 2, "postal": "####",
+      "cities": [["Vienna", 70], ["Graz", 18], ["Salzburg", 12]],
+      "streets": ["Neubaugasse", "Kirchengasse", "Burggasse", "Lendplatz", "Linzergasse"],
+      "first": ["Anna", "Lena", "Valentina", "Sophie", "Jakob", "Lukas", "Tobias", "David"],
+      "last": ["Gruber", "Huber", "Bauer", "Pichler", "Steiner", "Moser", "Mayer", "Hofer"]
+    },
+    {
+      "name": "Sweden", "weight": 2, "postal": "### ##",
+      "cities": [["Stockholm", 60], ["Gothenburg", 25], ["Malmö", 15]],
+      "streets": ["Götgatan", "Hornsgatan", "Linnégatan", "Davidshallsgatan", "Skånegatan"],
+      "first": ["Ebba", "Alma", "Elsa", "Saga", "Wilma", "William", "Oscar", "Hugo", "Lucas", "Viggo"],
+      "last": ["Andersson", "Johansson", "Karlsson", "Nilsson", "Eriksson", "Larsson", "Lindqvist", "Berg"]
+    },
+    {
+      "name": "Denmark", "weight": 2, "postal": "####",
+      "cities": [["Copenhagen", 75], ["Aarhus", 25]],
+      "streets": ["Jægersborggade", "Istedgade", "Blågårdsgade", "Vestergade", "Elmegade"],
+      "first": ["Freja", "Ida", "Clara", "Alma", "Oscar", "Emil", "Malthe", "Magnus"],
+      "last": ["Nielsen", "Jensen", "Hansen", "Pedersen", "Andersen", "Christensen", "Larsen", "Sørensen"]
+    },
+    {
+      "name": "Ireland", "weight": 2, "postal": "D## @###",
+      "cities": [["Dublin", 70], ["Cork", 18], ["Galway", 12]],
+      "streets": ["Capel Street", "South William Street", "Camden Street", "Oliver Plunkett Street", "Shop Street"],
+      "first": ["Aoife", "Saoirse", "Niamh", "Ciara", "Róisín", "Cian", "Oisín", "Darragh", "Conor", "Seán"],
+      "last": ["Murphy", "Kelly", "O'Sullivan", "Walsh", "Byrne", "Ryan", "O'Brien", "Doyle", "Kennedy"]
+    }
+  ],
+  "emailDomains": ["example.com", "example.net", "example.org"]
+}

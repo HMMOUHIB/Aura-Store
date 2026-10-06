@@ -1,0 +1,491 @@
+{
+  "_note": "Fictional customer reviews used by the demo data loader. 'needs' limits a review to products carrying one of those tags.",
+  "hoodies": [
+    {
+      "rating": 5,
+      "title": "Heavier than I expected",
+      "body": "The fleece has real weight to it and the hood stands up instead of flopping. Washed it four times already and the collar hasn't lost its shape.",
+      "needs": [
+        "hood"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Finally a hood that holds",
+      "body": "I've bought a lot of heavyweight hoodies and this is the first one where the hood keeps its shape all day. Sleeves are long enough for my arms too.",
+      "needs": [
+        "hood"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "The shade is exactly right",
+      "body": "The colour is exactly what I wanted and it hasn't faded after several washes. Goes with everything I own."
+    },
+    {
+      "rating": 4,
+      "title": "Great, but size down",
+      "body": "Lovely fabric, but it runs big. I'm usually an L and the M fits the way the photos look."
+    },
+    {
+      "rating": 5,
+      "title": "Wear it most days",
+      "body": "This has become my default. Soft inside, structured outside, and it still looks new after a month of constant wear.",
+      "needs": [
+        "fleece"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Quality is there",
+      "body": "Stitching is clean and the details are subtle, which I like. One star off because the cuffs are a bit tight over a watch."
+    },
+    {
+      "rating": 5,
+      "title": "Worth the price",
+      "body": "I hesitated at the price, but you can feel the difference the moment you put it on. Dense, warm, no pilling so far."
+    },
+    {
+      "rating": 3,
+      "title": "Good, but warm",
+      "body": "Really well made, but it's too warm for indoors at my office. Perfect for cold mornings though."
+    },
+    {
+      "rating": 5,
+      "title": "Exactly as pictured",
+      "body": "Relaxed without being sloppy. The shoulder drops where it should and the body length is spot on for me at 1.80 m."
+    },
+    {
+      "rating": 4,
+      "title": "Lovely hoodie",
+      "body": "The fleece is soft and thick, and the inside is brushed properly. Would happily buy it again.",
+      "needs": [
+        "hood"
+      ]
+    },
+    {
+      "rating": 2,
+      "title": "Shrank a little",
+      "body": "Washed it at 40 by mistake and it came out a bit shorter. My fault, but follow the care label to the letter."
+    },
+    {
+      "rating": 5,
+      "title": "Bought a second one",
+      "body": "Bought one for myself, then came back for a second as a spare. That should tell you everything."
+    },
+    {
+      "rating": 5,
+      "title": "The print is raised and clean",
+      "body": "The print has real texture and the edges are sharp. After a few washes it looks even better.",
+      "needs": [
+        "graphic",
+        "puff print"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Shows up in photos",
+      "body": "Took a picture with flash on a night out and the sleeves lit up completely. Plain black the rest of the time.",
+      "needs": [
+        "reflective"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Fine knit, no itch",
+      "body": "Sits close without clinging and I can wear it straight on the skin. The mock neck is exactly the right height under a coat.",
+      "needs": [
+        "knit"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Keeps its shape",
+      "body": "Washed it on the wool cycle and dried it flat as the label says. Still the same length and the rib hasn't relaxed. Runs a little slim.",
+      "needs": [
+        "knit"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "The woven panels make it",
+      "body": "Photos don't show how good the woven tape is up close. It's the first hoodie people actually ask me about.",
+      "needs": [
+        "woven"
+      ]
+    }
+  ],
+  "t-shirts": [
+    {
+      "rating": 5,
+      "title": "The collar stays flat",
+      "body": "Most tees I own get a wavy collar after a few washes. This one still looks new after two months."
+    },
+    {
+      "rating": 5,
+      "title": "Proper weight",
+      "body": "Thick enough that it hangs straight and doesn't cling. The cut is exactly what I was looking for."
+    },
+    {
+      "rating": 4,
+      "title": "Nice, slightly short",
+      "body": "Great fabric and colour. It's a little short in the body for me (I'm tall), so I wear it untucked."
+    },
+    {
+      "rating": 5,
+      "title": "Print quality is excellent",
+      "body": "The print is crisp and soft to the touch, with no plastic feel at all. Survived several washes without cracking.",
+      "needs": [
+        "graphic",
+        "typography",
+        "waveform"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Bought three",
+      "body": "Ordered one to try and came back for two more. The best tee I've found at this weight."
+    },
+    {
+      "rating": 4,
+      "title": "Runs big",
+      "body": "Love it, but it's roomy. Size down if you want it closer to the body."
+    },
+    {
+      "rating": 3,
+      "title": "Good, colour slightly different",
+      "body": "Quality is good, but the shade is a touch lighter in person than on my screen. Still wearing it."
+    },
+    {
+      "rating": 5,
+      "title": "Looks better in person",
+      "body": "The photos don't quite capture the texture of the jersey. Feels substantial and expensive."
+    },
+    {
+      "rating": 5,
+      "title": "Perfect sleeve length",
+      "body": "The sleeves land in exactly the right spot, which makes even a plain tee look intentional."
+    },
+    {
+      "rating": 4,
+      "title": "Clean finish",
+      "body": "Neat seams inside and out. It's the kind of tee you stop thinking about because it just works."
+    },
+    {
+      "rating": 2,
+      "title": "Not for my frame",
+      "body": "Well made, but the cut was too much on my frame. Exchanged it for a smaller size."
+    },
+    {
+      "rating": 5,
+      "title": "Washes really well",
+      "body": "Thirty-degree wash, dry flat, and it comes out looking exactly the same every time."
+    },
+    {
+      "rating": 5,
+      "title": "Mine is one of a kind",
+      "body": "Mine came out darker across the back than the photo, which I actually prefer. The dye hasn't run after five washes.",
+      "needs": [
+        "dyed"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Wash it alone first",
+      "body": "Great tee, but the first wash turned the water grey. Followed the label after that and it's been fine.",
+      "needs": [
+        "dyed"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "The collar is the detail",
+      "body": "The knitted collar sits flat and the print only shows up close. Looks plain black across a room, which is what I wanted.",
+      "needs": [
+        "collar"
+      ]
+    }
+  ],
+  "pants": [
+    {
+      "rating": 5,
+      "title": "Fit is perfect",
+      "body": "Roomy without looking sloppy, and the length sits just right over trainers.",
+      "needs": [
+        "full-length"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Comfortable all day",
+      "body": "Wore them on a long travel day and forgot I had them on. The fabric moves well."
+    },
+    {
+      "rating": 4,
+      "title": "Great, slightly long",
+      "body": "Excellent quality, but they're long on me at 1.72 m. A quick hem fixed it.",
+      "needs": [
+        "full-length"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "The pockets actually work",
+      "body": "Pockets sit flat when empty and hold a phone without swinging around. Small thing, big difference."
+    },
+    {
+      "rating": 5,
+      "title": "My most worn pair",
+      "body": "In regular rotation since the day they arrived. They look sharper than joggers but feel just as easy.",
+      "needs": [
+        "full-length"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Size up if between sizes",
+      "body": "The waist is a touch snug. I'd go up if you're in between."
+    },
+    {
+      "rating": 3,
+      "title": "Fabric is stiff",
+      "body": "Quality is clear, but the fabric is stiffer than I expected. Hoping it softens with wear."
+    },
+    {
+      "rating": 5,
+      "title": "Great cut",
+      "body": "The leg falls straight and clean. Dress them up with a coat or down with a hoodie.",
+      "needs": [
+        "full-length"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Exactly as described",
+      "body": "Fit, colour and fabric are all exactly what the product page says. No surprises."
+    },
+    {
+      "rating": 4,
+      "title": "Really nice",
+      "body": "Lovely pair, well finished. The waistband is comfortable even sitting all day."
+    },
+    {
+      "rating": 2,
+      "title": "Didn't suit my build",
+      "body": "Well made, but the cut overwhelmed me. Exchanged them for a slimmer style."
+    },
+    {
+      "rating": 5,
+      "title": "Holds up well",
+      "body": "Several washes in and no fading or twisting at the seams. Very happy."
+    },
+    {
+      "rating": 5,
+      "title": "Long enough to look intentional",
+      "body": "They land just under the knee, so with boots they look like a decision, not like I forgot my trousers.",
+      "needs": [
+        "shorts"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Stiff, then perfect",
+      "body": "The denim is rigid out of the bag. Two weeks of wear and it moves properly. The stitching is very neat.",
+      "needs": [
+        "denim"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "The stack is right",
+      "body": "Long enough to stack over trainers without dragging on the ground. Exactly the baggy fit in the photos.",
+      "needs": [
+        "baggy"
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "rating": 5,
+      "title": "Small but well made",
+      "body": "You can tell the same care went into this as the clothes. Clean stitching and solid finish."
+    },
+    {
+      "rating": 5,
+      "title": "Use it every day",
+      "body": "Goes everywhere with me now. Exactly the right size for what I carry.",
+      "needs": [
+        "bag"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Nice quality",
+      "body": "Really nice finish. Slightly smaller than I imagined, so check the dimensions.",
+      "needs": [
+        "bag",
+        "jewellery"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Perfect gift",
+      "body": "Bought it as a present and it arrived beautifully packed. They loved it."
+    },
+    {
+      "rating": 5,
+      "title": "Better than expected",
+      "body": "The materials feel premium for the price. Already thinking about getting a second."
+    },
+    {
+      "rating": 4,
+      "title": "Good, simple",
+      "body": "Exactly what I wanted: understated and well made. Nothing flashy."
+    },
+    {
+      "rating": 3,
+      "title": "Okay",
+      "body": "Good quality, but the shade isn't quite what I saw on my screen."
+    },
+    {
+      "rating": 5,
+      "title": "Soft and warm",
+      "body": "Comfortable from the first wear, with no itch at all.",
+      "needs": [
+        "knit",
+        "merino",
+        "socks"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Exactly as shown",
+      "body": "Looks exactly like the product photos. Fast delivery as well."
+    },
+    {
+      "rating": 4,
+      "title": "Would buy again",
+      "body": "Solid piece. One star off because the box was slightly dented, but the item itself was perfect."
+    },
+    {
+      "rating": 5,
+      "title": "The finishing touch",
+      "body": "Small detail, but it pulls the whole outfit together."
+    },
+    {
+      "rating": 5,
+      "title": "Heavy and solid",
+      "body": "Has real weight to it and clearly built to last. No sign of wear after weeks of daily use.",
+      "needs": [
+        "jewellery",
+        "canvas"
+      ]
+    }
+  ],
+  "jackets": [
+    {
+      "rating": 5,
+      "title": "Built properly",
+      "body": "Every detail feels considered: the zips run smoothly, the pockets are where your hands go, and the finish inside is as clean as outside."
+    },
+    {
+      "rating": 5,
+      "title": "Warm without bulk",
+      "body": "Wore it through a cold week in Berlin and never felt the wind. It doesn't make me look twice my size either.",
+      "needs": [
+        "winter",
+        "down",
+        "wool"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Great, check the length",
+      "body": "Beautiful piece. It's longer than I expected, so check the measurements if you're on the shorter side.",
+      "needs": [
+        "longline",
+        "long"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Gets compliments",
+      "body": "Two strangers asked me where it was from in the first week. The shape is really distinctive."
+    },
+    {
+      "rating": 5,
+      "title": "The lining is a nice surprise",
+      "body": "From the outside it's understated; open it up and the lining is a beautiful violet. Very well finished.",
+      "needs": [
+        "satin"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "A bit stiff at first",
+      "body": "The material is stiff out of the bag but softened after a few days of wear. Fit is spot on."
+    },
+    {
+      "rating": 5,
+      "title": "Worth every euro",
+      "body": "Expensive, but this is the kind of jacket you keep for years. The construction shows."
+    },
+    {
+      "rating": 3,
+      "title": "Good, sleeves long",
+      "body": "Nice quality, but the sleeves are long on me. I'll have them taken up.",
+      "needs": [
+        "long-sleeve"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Exactly the silhouette I wanted",
+      "body": "Boxy, structured, clean. It looks just as sharp worn open as closed."
+    },
+    {
+      "rating": 4,
+      "title": "Love it",
+      "body": "Really well made. It would be perfect with one more inside pocket."
+    },
+    {
+      "rating": 5,
+      "title": "Handles the rain",
+      "body": "Cycled home in heavy rain and arrived dry. The hood stays put too.",
+      "needs": [
+        "waterproof",
+        "water-resistant",
+        "ripstop"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Lights up at night",
+      "body": "In daylight it's just a good black jacket. Under car headlights the panels flare silver. I feel a lot safer cycling home.",
+      "needs": [
+        "reflective"
+      ]
+    },
+    {
+      "rating": 5,
+      "title": "Best purchase this year",
+      "body": "I've worn it almost every day since it arrived. Nothing else I own feels this solid."
+    },
+    {
+      "rating": 5,
+      "title": "Leather that softens",
+      "body": "Stiff and shiny for the first week, now it moves like a shirt. You can tell it will look even better in a year.",
+      "needs": [
+        "leather"
+      ]
+    },
+    {
+      "rating": 4,
+      "title": "Sharp, runs boxy",
+      "body": "The white stitching is cleaner than I expected and the zip is solid. It's boxy, so it needs a slim layer underneath.",
+      "needs": [
+        "denim"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "name": "Aura Store",
+    "tagline": "Define your aura.",
+    "founded": "2025-11-14",
+    "currency": "EUR",
+    "designedIn": "Tunis",
+    "madeIn": "Portugal"
+  },
+  "categories": [
+    {
+      "slug": "jackets",
+      "name": "Jackets",
+      "description": "Leather, down and denim, cut to be worn for years."
+    },
+    {
+      "slug": "hoodies",
+      "name": "Hoodies & Knits",
+      "description": "Heavyweight fleece and fine knits, made to layer."
+    },
+    {
+      "slug": "t-shirts",
+      "name": "T-Shirts",
+      "description": "Jersey and knit with enough weight to hang properly."
+    },
+    {
+      "slug": "pants",
+      "name": "Pants & Shorts",
+      "description": "Denim, twill and track, cut wide or straight."
+    }
+  ],
+  "collections": [
+    {
+      "slug": "afterdark",
+      "name": "Afterdark",
+      "number": "03",
+      "tagline": "Made for the hours after midnight.",
+      "description": "Afterdark is built for moving through the city at night: a glazed leather jacket that catches the street lights, a signal-red hoodie banded with woven tape and a hand-dyed tee where no two are the same. Quiet in the dark, loud under a flash.",
+      "accent": "#B9C3D3",
+      "releasedAt": "2026-09-12",
+      "cover": "public/images/products/afterdark-leather-jacket-1",
+      "video": null
+    },
+    {
+      "slug": "eclipse",
+      "name": "Eclipse",
+      "number": "02",
+      "tagline": "Black, traced in white.",
+      "description": "Eclipse is black denim drawn over in white thread: a cut-away vest with an offset zip, long shorts in the same stitch and a knit polo whose flowers only show up close. Few pieces, all of them dark and exact.",
+      "accent": "#8B6CFF",
+      "releasedAt": "2026-02-20",
+      "cover": "public/images/products/eclipse-contrast-vest-1",
+      "video": null
+    },
+    {
+      "slug": "monolith",
+      "name": "Monolith",
+      "number": "01",
+      "tagline": "Structure you can stand inside.",
+      "description": "Monolith is about volume and calm: a cloud-white down puffer with wide baffles, a close mock-neck knit to wear under it and an ecru track pant with a sewn crease. Pale, quiet pieces with a shape of their own.",
+      "accent": "#A39D94",
+      "releasedAt": "2025-11-14",
+      "cover": "public/images/products/monolith-cloud-puffer-1",
+      "video": null
+    },
+    {
+      "slug": "aura-core",
+      "name": "Aura Core",
+      "number": "00",
+      "tagline": "The uniform.",
+      "description": "Heavyweight cotton, considered proportions and nothing extra: a black hoodie whose hood stands up, a boxy drip tee and a baggy light-wash jean. Aura Core is the base layer of the wardrobe, restocked all year.",
+      "accent": "#E4DED2",
+      "releasedAt": "2025-11-14",
+      "cover": "public/images/products/aura-core-hoodie-2",
+      "video": null
+    }
+  ]
+}

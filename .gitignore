@@ -1,0 +1,28 @@
+# secrets: copy .env.example to .env locally
+.env
+.env.*
+!.env.example
+
+# files uploaded through the Command Center are store data, not source
+uploads/*
+!uploads/.htaccess
+
+# editor settings
+.vscode/
+
+# dependencies (npm install / composer install)
+node_modules/
+
+chatbot/backend/__pycache__/
+
+# showcase tooling: render frames, scratch pages and intermediate audio are rebuilt by the scripts
+showcase/tools/out/
+showcase/tools/.cache/
+showcase/tools/promo/audio/*.wav
+
+*.log
+.DS_Store
+Thumbs.db
+
+# dist/, public/ and vendor/ stay in the repo on purpose:
+# the store then runs on a plain XAMPP install without Node or Composer.

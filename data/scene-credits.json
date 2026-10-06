@@ -1,0 +1,35 @@
+{
+  "_note": "Home hero scene: cut out from free Unsplash photos (Unsplash licence). Garment cut-outs in public/images/products/cutouts/ are made from the product photos credited in data/products.json.",
+  "images": [
+    {
+      "file": "public/images/swag/angel.webp",
+      "photographer": "Ezgi Deliklitas",
+      "source": "https://unsplash.com/photos/mqStawFmufI"
+    },
+    {
+      "file": "public/images/swag/mountain-a.webp",
+      "photographer": "PRASHANT BHATI",
+      "source": "https://unsplash.com/photos/sNJmj60mNx8"
+    },
+    {
+      "file": "public/images/swag/mountain-b.webp",
+      "photographer": "Dario Morandotti",
+      "source": "https://unsplash.com/photos/iP9Bkr64MZU"
+    },
+    {
+      "file": "public/images/swag/cloud-a.webp",
+      "photographer": "engin akyurt",
+      "source": "https://unsplash.com/photos/A9_IsUtjHm4"
+    },
+    {
+      "file": "public/images/swag/cloud-b.webp",
+      "photographer": "Олег Мороз",
+      "source": "https://unsplash.com/photos/hR4JiEOZMS8"
+    },
+    {
+      "file": "public/images/swag/cloud-c.webp",
+      "photographer": "Tobi",
+      "source": "https://unsplash.com/photos/ar_D8fxv8FY"
+    }
+  ]
+}

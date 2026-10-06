@@ -1,0 +1,9 @@
+{
+    "name": "aurastore/project",
+    "description": "AURA STORE OTP Email Verification System",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "*"
+    }
+}

@@ -1,0 +1,229 @@
+/* =====================================================================
+   SWAG — the storefront look: teal night sky, wide silver titles, pieces
+   floating on grey tiles, a red word, an angel rising out of the peaks.
+   ===================================================================== */
+:root {
+  --sky-1: #2b6d84;
+  --sky-2: #1b4f63;
+  --sky-3: #0f3141;
+  --sky-4: #071822;
+  --night: #030608;
+  --silver: linear-gradient(180deg, #ffffff 0%, #eef3f4 38%, #a9bcc3 62%, #e9eff0 80%, #8fa6ae 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── hero ─────────────────────────────────────────────────── */
+/* Every layer is sized in container units of the hero frame (cqw / cqh), so the stack keeps its
+   spacing on any screen: title, pill, drifting row, a gap, the red word with the angel in front, the peaks. */
+.sw-hero { position: relative; height: 100svh; min-height: 640px; max-height: 1120px; margin-top: calc((var(--header-h) + var(--bar-h)) * -1); overflow: hidden; background: var(--night); }
+.sw-frame { position: absolute; inset: 0; isolation: isolate; container-type: size; }
+.sw-bg {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(70% 45% at 50% 28%, rgba(78, 160, 186, 0.42), transparent 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sky-3) 56%, var(--sky-4) 76%, var(--night) 100%);
+}
+.sw-bg::after { content: ''; position: absolute; inset: -50%; opacity: 0.16; mix-blend-mode: overlay; pointer-events: none; background-image: var(--grain); animation: sw-grain 1.2s steps(6) infinite; }
+@keyframes sw-grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-4%, 3%); } 66% { transform: translate(3%, -5%); } 100% { transform: translate(-2%, 4%); } }
+
+.sw-head { position: absolute; left: 0; right: 0; top: calc(var(--bar-h) + var(--header-h) + 3.5cqh); z-index: 3; display: grid; justify-items: center; gap: 2.2cqh; padding-inline: var(--gutter); text-align: center; }
+.sw-title {
+  margin: 0; white-space: nowrap; font-size: min(6.6cqw, 10.5cqh); font-weight: 820; font-stretch: 125%; line-height: 0.95; letter-spacing: 0.035em; text-transform: uppercase;
+  background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.35));
+}
+.sw-pill, .theme-swag .btn { border-radius: 999px; }
+.sw-pill {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 22px; border: 1.5px solid rgba(255, 255, 255, 0.92);
+  color: #fff; font-size: 0.92rem; font-weight: 560; letter-spacing: 0.01em; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(6px);
+  transition: background-color var(--dur-std) var(--ease-out), color var(--dur-std) var(--ease-out), transform var(--dur-micro);
+}
+.sw-pill:hover { background: #fff; color: #0b2430; }
+.sw-pill:active { transform: scale(0.97); }
+
+/* the drifting row */
+.sw-row { position: absolute; left: 0; right: 0; top: 37cqh; z-index: 4; }
+.sw-track { display: flex; align-items: flex-end; gap: clamp(26px, 3.6cqw, 64px); width: max-content; padding-inline: 2vw; animation: sw-drift 50s linear infinite; }
+.sw-row:hover .sw-track { animation-play-state: paused; }
+@keyframes sw-drift { to { transform: translateX(-50%); } }
+.sw-piece { flex: none; }
+.sw-piece a { position: relative; display: grid; justify-items: center; align-items: end; }
+.sw-piece img {
+  display: block; height: min(15cqh, 11.5cqw); width: auto; max-width: min(12.5cqw, 19cqh); object-fit: contain; user-select: none;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45)); transition: transform 0.5s var(--ease-out), filter 0.5s var(--ease-out);
+}
+.sw-piece a:hover img, .sw-piece a:focus-visible img { transform: translateY(-10px) scale(1.07) rotate(-2deg); filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.55)); }
+.sw-piece-tag {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 6px); white-space: nowrap; display: grid; gap: 2px; text-align: center;
+  padding: 6px 10px; border-radius: 6px; background: rgba(4, 12, 16, 0.86); color: #fff; font-size: 0.72rem; opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-std) var(--ease-out), transform var(--dur-std) var(--ease-out);
+}
+.sw-piece-tag b { font-weight: 600; font-size: 0.78rem; }
+.sw-piece a:hover .sw-piece-tag, .sw-piece a:focus-visible .sw-piece-tag { opacity: 1; transform: translate(-50%, 0); }
+
+/* the scene */
+.sw-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sw-word {
+  position: absolute; left: 0; right: 0; bottom: 33cqh; margin: 0; z-index: 1; text-align: center; white-space: nowrap;
+  font-size: min(5.8cqw, 9.5cqh); font-weight: 900; font-stretch: 125%; letter-spacing: -0.02em; line-height: 0.8; text-transform: uppercase;
+  color: #ff2020; text-shadow: 0 0 18px rgba(255, 30, 30, 0.55), 0 0 60px rgba(255, 20, 20, 0.35);
+}
+.sw-ridge { position: absolute; left: 0; right: 0; bottom: 0; height: 40cqh; z-index: 1; }
+.sw-angel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: center; }
+.sw-angel img { height: min(47cqh, 48cqw); width: auto; filter: saturate(0.55) brightness(0.92) contrast(1.08) drop-shadow(0 0 40px rgba(120, 190, 210, 0.25)); animation: sw-float 9s ease-in-out infinite; }
+@keyframes sw-float { 50% { transform: translateY(-10px); } }
+.sw-mountains { position: absolute; left: 0; right: 0; bottom: 0; height: 40cqh; z-index: 3; }
+/* the peaks are tinted teal in the image files; here only light and contrast */
+.sw-mtn { position: absolute; bottom: 0; height: auto; filter: brightness(0.9) contrast(1.08); }
+.sw-mtn--back { left: 50%; width: 66cqw; transform: translateX(-50%); bottom: -0.5cqw; filter: brightness(0.62) contrast(1.05); }
+.sw-mtn--left { left: -3cqw; width: 42cqw; bottom: -1cqw; }
+.sw-mtn--right { right: -4cqw; width: 39cqw; bottom: -1.5cqw; transform: scaleX(-1); }
+.sw-cloud { position: absolute; z-index: 4; }
+.sw-cloud img { width: 100%; height: auto; animation: sw-cloud 22s ease-in-out infinite alternate; }
+/* from the first frame the clouds sit close to the angel; scrolling closes the last gap */
+.sw-cloud--left { left: 13cqw; bottom: 10cqh; width: max(190px, 22cqw); }
+.sw-cloud--right { right: 9cqw; bottom: 13cqh; width: max(200px, 24cqw); }
+.sw-cloud--right img { animation-duration: 26s; animation-direction: alternate-reverse; }
+@keyframes sw-cloud { from { transform: translateX(-2.5cqw); } to { transform: translateX(2.5cqw); } }
+.sw-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 14cqh; z-index: 5; background: linear-gradient(180deg, transparent, rgba(3, 6, 8, 0.86) 60%, var(--night)); }
+
+/* leaving: the night under the peaks runs on into the next section, then opens onto the sky */
+.sw-hero + .sw-feat { background: linear-gradient(180deg, var(--night) 0, rgba(3, 6, 8, 0.6) 180px, rgba(3, 6, 8, 0) 380px); }
+
+/* phones: the frame is tall and narrow, so the row and the angel size off the height */
+@media (max-aspect-ratio: 4 / 5) {
+  .sw-title { font-size: 10.6cqw; white-space: normal; line-height: 0.95; }
+  .sw-piece img { height: 12cqh; max-width: 30cqw; }
+  .sw-word { bottom: 37cqh; font-size: 11cqw; }
+  .sw-angel img { height: min(36cqh, 80cqw); transform: translateX(6%); }
+  .sw-mtn--back { width: 150cqw; }
+  .sw-mtn--left { width: 82cqw; left: -28cqw; }
+  .sw-mtn--right { width: 76cqw; right: -30cqw; }
+  .sw-cloud--left { width: 52cqw; left: -14cqw; bottom: 11cqh; }
+  .sw-cloud--right { width: 50cqw; right: -16cqw; bottom: 14cqh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-track, .sw-bg::after, .sw-angel img, .sw-cloud img { animation: none; }
+}
+
+/* ── rows of grey tiles ("Featured", categories) ─────────── */
+.sw-feat { position: relative; padding: clamp(44px, 7vh, 88px) 0 clamp(8px, 2vh, 20px); }
+.sw-feat + .sw-feat { padding-top: clamp(36px, 5vh, 64px); }
+.sw-feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: clamp(20px, 3vh, 30px); }
+.sw-feat-title { font-size: clamp(1.5rem, 2.4vw, 2.3rem); }
+.sw-feat-tools { display: flex; align-items: center; gap: 8px; }
+.sw-feat-tools .link-arrow { margin-right: 10px; }
+.sw-nav-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); color: var(--text); transition: background-color var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro); }
+.sw-nav-btn:hover { background: #fff; color: var(--night); border-color: #fff; }
+.sw-feat-track {
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  display: flex; gap: clamp(14px, 1.6vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge);
+}
+.sw-feat-track::-webkit-scrollbar { display: none; }
+.sw-card { flex: 0 0 clamp(190px, 20vw, 290px); scroll-snap-align: start; }
+.sw-card-link { display: grid; gap: 5px; }
+.sw-tile { position: relative; display: grid; place-items: end center; aspect-ratio: 4 / 5; background: var(--tile); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.sw-tile-cut { max-width: 88%; max-height: 93%; object-fit: contain; transform-origin: 50% 100%; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.2)); transition: transform 0.6s var(--ease-out); }
+.sw-tile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 0.5s var(--ease-out), transform 0.9s var(--ease-out); }
+.sw-card-link:hover .sw-tile-cut { transform: scale(1.04); }
+@media (hover: hover) { .sw-card-link:hover .sw-tile-photo { opacity: 1; transform: scale(1); } }
+.sw-card-name { font-size: 0.95rem; font-weight: 560; color: #fff; }
+.sw-card-sub { font-size: 0.76rem; color: var(--text-3); }
+.sw-card-price { font-size: 0.82rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* ── the piece on its grey tile (cards, cart, search, checkout, gallery) ── */
+.piece-tile { position: relative; display: grid; place-items: end center; width: 100%; background: var(--tile); overflow: hidden; }
+.piece-tile img { max-width: 88%; max-height: 93%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2)); }
+.gallery-frame .piece-tile img { max-width: 86%; max-height: 95%; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.24)); }
+/* a close-up portrait (cut at both sides by its photo) fills the tile edge to edge instead of standing in it */
+.pcard-cut.is-fill, .sw-tile-cut.is-fill, .piece-tile img.is-fill {
+  width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 50% 100%; filter: none;
+}
+.gallery-frame--lead .piece-tile { aspect-ratio: 16 / 10 !important; }
+
+/* =====================================================================
+   The sky behind the top of every page
+   ===================================================================== */
+.theme-swag { background: var(--night); }
+.theme-swag #main, .theme-swag .site-footer, .theme-swag footer { position: relative; z-index: 1; }
+/* fixed: every page, at every scroll position, sits on the hero's sky */
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sky::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 18%, rgba(78, 160, 186, 0.34), transparent 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 52%, var(--sky-4) 74%, var(--night) 100%);
+}
+.sky::after { content: ''; position: absolute; inset: -50%; opacity: 0.14; mix-blend-mode: overlay; background-image: var(--grain); animation: sw-grain 1.2s steps(6) infinite; pointer-events: none; }
+.sky-cloud { position: absolute; z-index: 1; opacity: 0.55; animation: sw-cloud 24s ease-in-out infinite alternate; }
+.sky-cloud--l { left: -9vw; top: 38%; width: clamp(180px, 22vw, 420px); }
+.sky-cloud--r { right: -10vw; top: 30%; width: clamp(200px, 25vw, 460px); animation-direction: alternate-reverse; }
+.sky-mtn { position: absolute; bottom: -1%; z-index: 1; opacity: 0.22; filter: brightness(0.7); }
+.sky-mtn--l { left: -6vw; width: 36vw; }
+.sky-mtn--c { left: 50%; width: 56vw; transform: translateX(-50%); bottom: 2%; opacity: 0.18; }
+.sky-mtn--r { right: -6vw; width: 34vw; transform: scaleX(-1); }
+@media (max-width: 767px) { .sky-mtn--l { width: 70vw; left: -26vw; } .sky-mtn--r { width: 70vw; right: -28vw; } .sky-mtn--c { width: 120vw; } }
+@media (prefers-reduced-motion: reduce) { .sky::after, .sky-cloud { animation: none; } }
+
+.theme-swag .site-footer { background: rgba(3, 6, 8, 0.6); border-color: rgba(255, 255, 255, 0.07); backdrop-filter: blur(6px); }
+.theme-swag .marquee { border-color: rgba(255, 255, 255, 0.07); }
+
+/* header floats on the sky until the page moves */
+.theme-swag .site-header { background: transparent; border-color: transparent; }
+.theme-swag .site-header.is-solid { background: rgba(4, 12, 16, 0.82); border-color: rgba(255, 255, 255, 0.06); backdrop-filter: blur(14px) saturate(1.2); }
+.theme-swag .site-header.is-over-hero { background: transparent; border-color: transparent; backdrop-filter: none; }
+
+/* titles: wide, tracked, silver — the reference's signature */
+.theme-swag .display-xl { letter-spacing: 0.03em; font-weight: 820; font-size: clamp(2.6rem, 8.4vw, 10rem); }
+.theme-swag .display-xl .line-inner,
+.theme-swag .display-xl:not(:has(.line-inner)),
+.theme-swag .shop-head .h1, .theme-swag .co-head .h1, .theme-swag .confirm-head .display, .theme-swag .pdp-title {
+  background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.theme-swag .pdp-title { font-stretch: 122%; text-transform: uppercase; letter-spacing: 0.02em; font-weight: 800; }
+@media (max-width: 600px) { .theme-swag .display-xl { font-size: 8.4vw; } }
+
+/* every heading speaks like the hero: wide, tracked, silver capitals */
+.theme-swag .h1, .theme-swag .h2, .theme-swag .display, .theme-swag .sw-feat-title {
+  font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+  background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.theme-swag .h1 .line-inner, .theme-swag .h2 .line-inner, .theme-swag .display .line-inner {
+  background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.theme-swag .h1 { font-size: clamp(1.8rem, 3.4vw, 3.2rem); line-height: 1; }
+.theme-swag .h2, .theme-swag .sw-feat-title { font-size: clamp(1.2rem, 2vw, 1.9rem); line-height: 1.05; }
+.theme-swag .display { font-size: clamp(2.2rem, 5.6vw, 6rem); }
+
+/* buttons: pills, like "New Arrival" */
+.theme-swag .btn--ghost { border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; background: rgba(255, 255, 255, 0.03); }
+.theme-swag .btn--ghost:hover { background: #fff; color: var(--night); }
+.theme-swag .btn--primary { background: #fff; color: var(--night); }
+.theme-swag .btn--accent { box-shadow: 0 0 24px -6px rgba(255, 46, 46, 0.55); }
+
+/* product cards: grey tiles */
+.theme-swag .pcard-media { border-radius: 3px; background: var(--tile); }
+.theme-swag .pcard-name { font-weight: 560; color: #fff; }
+
+/* closing call to action sits under its own sky */
+.theme-swag .final { background: linear-gradient(0deg, var(--sky-2) 0%, var(--sky-3) 30%, var(--sky-4) 62%, var(--night) 100%); overflow: hidden; }
+.theme-swag .final::after { content: ''; position: absolute; inset: 0; opacity: 0.12; mix-blend-mode: overlay; background-image: var(--grain); pointer-events: none; }
+.theme-swag .final-title .line-inner { background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* phones: swipe the rows; keep the link on one line */
+.sw-feat-tools .link-arrow { white-space: nowrap; }
+@media (max-width: 640px) { .sw-nav-btn { display: none; } .sw-feat-tools .link-arrow { margin-right: 0; } }
+
+/* collection names: wide capitals, still sized to their own column */
+.theme-swag .colsx-name { font-size: min(5rem, 10.5cqi); }
+
+/* sign-in / sign-up poster: sized to its half of the screen, never past it */
+@media (min-width: 900px) {
+  .theme-swag .auth-visual { container-type: inline-size; }
+  .theme-swag .auth-poster { right: 40px; font-size: min(6.4rem, 11.2cqi); }
+}
+
+/* focus is white, so red only ever means an error */
+.theme-swag .input:focus { border-color: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12); }
+.theme-swag .input[aria-invalid='true']:focus { border-color: rgba(239, 107, 107, 0.85); box-shadow: 0 0 0 3px var(--danger-soft); }

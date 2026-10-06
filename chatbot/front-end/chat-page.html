@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUKI — Aura Store</title>
+<script>try{if(localStorage.getItem('aura-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="icon" href="../../Assets/web/logo-sm.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../../ui/aura.css">
+<link rel="stylesheet" href="chatbot.css">
+<style>
+  /* the full-page chat: one focused column */
+  .chat-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: var(--bg); }
+  .chat-top { display: flex; align-items: center; gap: var(--s-4); height: 68px; flex: none; border-bottom: 1px solid var(--line); }
+  .chat-top .brand { display: inline-flex; align-items: center; gap: var(--s-3); }
+  .chat-top .brand img { width: 24px; height: auto; }
+  .chat-top .brand span { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; padding-top: 3px; }
+  .chat-who { display: flex; align-items: center; gap: var(--s-3); margin-left: var(--s-6); padding-left: var(--s-6); border-left: 1px solid var(--line); }
+  .chat-who img { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: var(--invert-bg); padding: 3px; }
+  .chat-who b { display: block; font-family: var(--font-display); font-size: 1.375rem; line-height: 1; letter-spacing: .02em; }
+  .chat-who span { font-size: var(--t-caption); color: var(--fg-dim); }
+  .chat-actions { margin-left: auto; display: flex; align-items: center; gap: var(--s-1); }
+  .chat-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 780px; margin: 0 auto; padding: 0 var(--gutter); }
+  .chat-page #messages { padding: var(--s-8) 0; gap: var(--s-5); }
+  .chat-page .bubble { max-width: 72%; font-size: var(--t-body); }
+  .chat-page .avatar { width: 30px; height: 30px; }
+  .chat-page #quick-replies { padding: 0 0 var(--s-3); }
+  .chat-page #input-area { position: relative; padding: var(--s-4) 0 var(--s-6); border-top: 1px solid var(--line); }
+  .chat-page #input { height: 48px; }
+  .chat-page #send-btn { width: 48px; height: 48px; }
+  .emoji-toggle { width: 48px; height: 48px; flex: none; }
+  .emoji-picker { position: absolute; left: 0; bottom: calc(100% - 4px); display: none; grid-template-columns: repeat(6, 40px); gap: 2px; padding: 6px; background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: var(--shadow); z-index: 5; }
+  .emoji-picker.is-open { display: grid; }
+  .emoji-picker button { width: 40px; height: 40px; font-size: 20px; border-radius: 2px; }
+  .emoji-picker button:hover { background: var(--surface-hover); }
+  .chat-note { font-size: var(--t-caption); color: var(--fg-dim); text-align: center; padding-bottom: var(--s-4); margin-top: calc(-1 * var(--s-3)); }
+  @media (max-width: 640px) {
+    .chat-who { margin-left: 0; padding-left: 0; border-left: 0; }
+    .chat-top .brand span, .chat-actions .label { display: none; }
+    .chat-page .bubble { max-width: 84%; }
+  }
+</style>
+</head>
+<body class="chat-page">
+<a class="skip" href="#input">Skip to the message box</a>
+
+<header class="chat-top wrap">
+  <a class="brand" id="backLink" href="../../userdashboard/userdashboard.php" aria-label="Back to the store"><img src="../../Assets/web/logo-sm.webp" alt="" width="24" height="34"><span>Aura Store</span></a>
+  <div class="chat-who">
+    <img src="chatbot.png" alt="">
+    <div><b>YUKI</b><span id="header-status">Store assistant</span></div>
+  </div>
+  <div class="chat-actions">
+    <button type="button" class="btn btn--quiet btn--sm" id="clear-btn"><i class="ri-add-line"></i><span class="label">New conversation</span></button>
+    <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Switch theme"><i class="ri-moon-line"></i><i class="ri-sun-line"></i></button>
+    <a class="icon-btn" id="closeLink" href="../../userdashboard/userdashboard.php" aria-label="Close the chat"><i class="ri-close-line"></i></a>
+  </div>
+</header>
+
+<main class="chat-shell">
+  <div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div id="quick-replies" aria-label="Suggested questions"></div>
+  <div id="input-area">
+    <div class="emoji-picker" id="emoji-picker" role="dialog" aria-label="Emoji">
+      <button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="👟">👟</button><button type="button" data-emoji="🧥">🧥</button>
+      <button type="button" data-emoji="👕">👕</button><button type="button" data-emoji="🧢">🧢</button><button type="button" data-emoji="📦">📦</button>
+      <button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="👍">👍</button>
+      <button type="button" data-emoji="🙏">🙏</button><button type="button" data-emoji="😅">😅</button><button type="button" data-emoji="🛍️">🛍️</button>
+    </div>
+    <button type="button" class="icon-btn emoji-toggle" id="emoji-toggle" aria-label="Insert an emoji" aria-expanded="false" aria-controls="emoji-picker"><i class="ri-emotion-line"></i></button>
+    <input id="input" type="text" placeholder="Ask about pieces, sizes, stock or your orders" autocomplete="off" maxlength="500" aria-label="Message">
+    <button id="send-btn" aria-label="Send message"><i class="ri-send-plane-2-line"></i></button>
+  </div>
+  <p class="chat-note" id="chatNote">YUKI is an AI assistant and can get things wrong. Your orders page always has the real status.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="../../ui/aura.js"></script>
+<script>
+/* YUKI full page: same backend as the widget (chatbot/backend/main.py on port 8000), its own history. */
+const API_URL     = 'http://127.0.0.1:8000/chat';
+const MAX_HISTORY = 50;
+
+const _p         = new URLSearchParams(window.location.search);
+const USER_NAME  = _p.get('name')  || 'Guest';
+const USER_EMAIL = _p.get('email') || 'guest@aura.com';
+const USER_ROLE  = _p.get('role')  || 'user';
+const USER_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(USER_NAME)}&background=f2efe9&color=0a0a0a&bold=true&rounded=true&size=60`;
+const BOT_AVATAR  = 'chatbot.png';
+const STORAGE_KEY = `aura_chat_fullpage_v1_${USER_ROLE}`;   // history kept per role, as before
+const motion = () => window.gsap && !Aura.reduced();
+
+// back / close go to the right side of the store
+const home = USER_ROLE === 'admin' ? '../../admindashboard/dashboard.php' : '../../userdashboard/userdashboard.php';
+document.getElementById('backLink').href = home;
+document.getElementById('closeLink').href = home;
+if (USER_ROLE === 'admin') document.getElementById('chatNote').textContent = 'Answers use the live store figures sent with each question. Double-check anything you act on.';
+
+const messagesEl   = document.getElementById('messages');
+const inputEl      = document.getElementById('input');
+const sendBtn      = document.getElementById('send-btn');
+const quickReplies = document.getElementById('quick-replies');
+const headerStatus = document.getElementById('header-status');
+const emojiPicker  = document.getElementById('emoji-picker');
+const emojiToggle  = document.getElementById('emoji-toggle');
+let isSending = false;
+
+const delay   = (ms) => new Promise((r) => setTimeout(r, ms));
+const getTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const scrollDown = () => requestAnimationFrame(() => messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: motion() ? 'smooth' : 'auto' }));
+const setStatus = (text, tone) => { headerStatus.textContent = text; headerStatus.style.color = tone === 'error' ? 'var(--danger)' : ''; };
+
+function avatarFor(type) {
+  const img = document.createElement('img');
+  img.className = 'avatar';
+  img.alt = '';
+  img.src = type === 'user' ? USER_AVATAR : BOT_AVATAR;
+  return img;
+}
+
+function addMessage(text, type, animate = true, save = true) {
+  const wrapper = document.createElement('div');
+  wrapper.className = `message ${type}`;
+  if (!animate) wrapper.style.animation = 'none';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.setAttribute('data-raw', text);
+  if (type === 'bot' && typeof marked !== 'undefined') bubble.innerHTML = marked.parse(text);
+  else bubble.textContent = text;
+  const ts = document.createElement('span');
+  ts.className = 'timestamp';
+  ts.textContent = getTime();
+  bubble.appendChild(ts);
+  if (type === 'user') { wrapper.appendChild(bubble); wrapper.appendChild(avatarFor('user')); }
+  else { wrapper.appendChild(avatarFor('bot')); wrapper.appendChild(bubble); }
+  messagesEl.appendChild(wrapper);
+  scrollDown();
+  if (save) saveHistory();
+  return wrapper;
+}
+
+function showThinking() {
+  const w = document.createElement('div');
+  w.className = 'message bot thinking';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = '<div class="dots-wrap" aria-label="YUKI is typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  w.appendChild(avatarFor('bot')); w.appendChild(b);
+  messagesEl.appendChild(w);
+  scrollDown();
+  return w;
+}
+
+/* the reply arrives word by word (instantly with reduced motion) */
+async function typewriterMessage(text) {
+  if (!motion()) { addMessage(text, 'bot'); return; }
+  const w = document.createElement('div');
+  w.className = 'message bot';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.setAttribute('data-raw', text);
+  const ts = document.createElement('span');
+  ts.className = 'timestamp';
+  ts.textContent = getTime();
+  w.appendChild(avatarFor('bot')); w.appendChild(b);
+  messagesEl.appendChild(w);
+  const words = text.split(' ');
+  let built = '';
+  for (let i = 0; i < words.length; i++) {
+    built += (i > 0 ? ' ' : '') + words[i];
+    b.innerHTML = typeof marked !== 'undefined' ? marked.parse(built) : built;
+    b.appendChild(ts);
+    scrollDown();
+    await delay(18 + Math.random() * 14);
+  }
+  saveHistory();
+}
+
+function renderQuickReplies(replies) {
+  quickReplies.innerHTML = '';
+  if (!replies || !replies.length) return;
+  for (const text of replies) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'quick-chip';
+    chip.textContent = text;
+    chip.addEventListener('click', () => { inputEl.value = text; sendMessage(); });
+    quickReplies.appendChild(chip);
+  }
+  if (motion()) gsap.fromTo([...quickReplies.children], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: 'expo.out' });
+}
+
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || isSending) return;
+  if (text.toLowerCase() === 'clear') { inputEl.value = ''; clearChat(); return; }
+
+  isSending = true; sendBtn.disabled = true; inputEl.disabled = true;
+  addMessage(text, 'user');
+  inputEl.value = '';
+  renderQuickReplies([]);
+  const thinking = showThinking();
+  setStatus('Thinking…');
+
+  // admins get live store figures passed along with the question
+  let dbContext = '';
+  if (USER_ROLE === 'admin') {
+    try { const r = await fetch('../backend/db_context.php'); if (r.ok) dbContext = JSON.stringify(await r.json(), null, 2); } catch (_) {}
+  }
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, email: USER_EMAIL, user_name: USER_NAME, user_role: USER_ROLE, db_context: dbContext }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    thinking.remove();
+    setStatus('Store assistant');
+    await typewriterMessage(data.reply);
+    renderQuickReplies(data.quick_replies || []);
+  } catch (err) {
+    thinking.remove();
+    setStatus('Can’t reach YUKI', 'error');
+    addMessage('YUKI isn’t answering right now. The assistant service may be stopped; try again in a moment.', 'bot');
+    setTimeout(() => setStatus('Store assistant'), 4000);
+  } finally {
+    isSending = false; sendBtn.disabled = false; inputEl.disabled = false; inputEl.focus();
+  }
+}
+
+function saveHistory() {
+  try {
+    const history = [...messagesEl.querySelectorAll('.message:not(.thinking)')].slice(-MAX_HISTORY)
+      .map((m) => ({ type: m.classList.contains('user') ? 'user' : 'bot', text: m.querySelector('.bubble')?.getAttribute('data-raw') || '' }))
+      .filter((m) => m.text);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  } catch (_) {}
+}
+function loadHistory() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (stored.length) stored.forEach((m) => addMessage(m.text, m.type, false, false));
+    else firstTimeGreeting();
+  } catch (_) { firstTimeGreeting(); }
+}
+function firstTimeGreeting() {
+  addMessage(USER_ROLE === 'admin'
+    ? `Hi ${USER_NAME}. I can pull up sales, low stock, users or orders. What do you need?`
+    : `Hi ${USER_NAME}, I'm YUKI, the Aura Store assistant. Ask me about pieces, sizes, stock or your orders.`, 'bot', true, false);
+  renderQuickReplies(USER_ROLE === 'admin' ? ['Sales', 'Low stock', 'Users', 'Orders'] : ['Products', 'My orders', 'New arrivals', 'Help']);
+}
+function clearChat() {
+  const done = () => { messagesEl.innerHTML = ''; quickReplies.innerHTML = ''; localStorage.removeItem(STORAGE_KEY); firstTimeGreeting(); inputEl.focus(); };
+  const children = [...messagesEl.children];
+  if (!children.length) return done();
+  if (motion()) gsap.to(children, { opacity: 0, y: -8, duration: 0.18, stagger: 0.03, ease: 'power2.in', onComplete: done });
+  else done();
+}
+
+/* emoji picker: toggle, pick, close on outside click or Escape */
+const setPicker = (open) => { emojiPicker.classList.toggle('is-open', open); emojiToggle.setAttribute('aria-expanded', String(open)); };
+emojiToggle.addEventListener('click', (e) => { e.stopPropagation(); setPicker(!emojiPicker.classList.contains('is-open')); });
+emojiPicker.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-emoji]');
+  if (!b) return;
+  inputEl.value += b.dataset.emoji;
+  setPicker(false);
+  inputEl.focus();
+});
+document.addEventListener('click', (e) => { if (!emojiPicker.contains(e.target)) setPicker(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && emojiPicker.classList.contains('is-open')) { setPicker(false); emojiToggle.focus(); } });
+
+inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+sendBtn.addEventListener('click', sendMessage);
+document.getElementById('clear-btn').addEventListener('click', clearChat);
+
+loadHistory();
+inputEl.focus();
+</script>
+</body>
+</html>

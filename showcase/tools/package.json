@@ -1,0 +1,20 @@
+{
+  "name": "aura-store-showcase-tools",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds the showcase from the running app: screenshots, UI parts, film states, mockups, posters, social formats and diagrams. The film itself is in promo/ (see showcase/video/README.md).",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "parts": "node parts.mjs",
+    "film-shots": "node film-shots.mjs",
+    "mockups": "node mockups.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.49.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

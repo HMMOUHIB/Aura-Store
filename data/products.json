@@ -1,0 +1,784 @@
+{
+  "_note": "The Aura catalog: 12 fictional men's pieces shown with real stock photographs (Unsplash licence, free to use; credited per piece below). Visible third-party logos were retouched out and the models cut out with BiRefNet. Photos and cut-outs live in public/images/products/. Loaded into the database with the demo data (Command Center > Settings > Demo data).",
+  "products": [
+    {
+      "id": "aura-01",
+      "slug": "afterdark-leather-jacket",
+      "sku": "AU-AFD-JK-001",
+      "name": "Afterdark Leather Jacket",
+      "category": "jackets",
+      "collection": "afterdark",
+      "price": 420,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#0E0E10"
+        }
+      ],
+      "shortDescription": "Oversized black leather jacket with a wide collar, dropped shoulders and a glazed finish.",
+      "description": "Cut big through the body and sleeves so it hangs from the shoulders instead of sitting on them, in a glazed lambskin that catches every light in a dark room. A wide shirt collar, a concealed snap placket and slanted pockets keep the front clean. It starts stiff and glossy and, within a season, settles into the shape of whoever wears it.",
+      "fit": "Oversized. Take your usual size; size down for a closer shoulder.",
+      "material": "100% lambskin leather, glazed finish; 100% viscose lining",
+      "details": [
+        "Wide shirt collar",
+        "Concealed snap placket",
+        "Dropped shoulders and wide sleeves",
+        "Slanted hand pockets and an inside zip pocket"
+      ],
+      "care": [
+        "Specialist leather clean only",
+        "Hang on a wide hanger",
+        "Keep away from direct heat"
+      ],
+      "tags": [
+        "leather",
+        "oversized",
+        "black",
+        "night",
+        "long-sleeve"
+      ],
+      "badge": "Limited",
+      "featured": true,
+      "releasedAt": "2026-09-12",
+      "popularity": 4,
+      "stock": 7,
+      "images": [
+        "public/images/products/afterdark-leather-jacket-1",
+        "public/images/products/afterdark-leather-jacket-2"
+      ],
+      "cutout": "public/images/products/cutouts/afterdark-leather-jacket.webp",
+      "garment": "public/images/products/garments/afterdark-leather-jacket.webp",
+      "photoCredits": [
+        {
+          "photographer": "Erwi",
+          "source": "https://unsplash.com/photos/g_aXoG0kcKI"
+        },
+        {
+          "photographer": "Erwi",
+          "source": "https://unsplash.com/photos/DAdx8SKt_9s"
+        }
+      ]
+    },
+    {
+      "id": "aura-02",
+      "slug": "afterdark-signal-hoodie",
+      "sku": "AU-AFD-HD-001",
+      "name": "Afterdark Signal Hoodie",
+      "category": "hoodies",
+      "collection": "afterdark",
+      "price": 145,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Signal Red",
+          "hex": "#C62A1F"
+        }
+      ],
+      "shortDescription": "Signal-red heavyweight hoodie banded with hand-woven tape along every seam.",
+      "description": "A deep, oversized hood and long stacked sleeves in signal-red loopback, with bands of woven cotton tape running over the shoulders, down the arms and around the cuffs and hem like stitched road markings. Wear it hood up over a cap. It is meant to be seen from across the street.",
+      "fit": "Oversized with extra-long sleeves. True to size.",
+      "material": "100% cotton loopback, 460 GSM; woven cotton tape panels",
+      "details": [
+        "Oversized double-layer hood",
+        "Woven tape along the seams",
+        "Extra-long sleeves that stack at the wrist",
+        "Wide woven hem band"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Wash with similar colours",
+        "Dry flat"
+      ],
+      "tags": [
+        "fleece",
+        "hood",
+        "woven",
+        "red",
+        "oversized",
+        "night",
+        "long-sleeve"
+      ],
+      "badge": null,
+      "featured": true,
+      "releasedAt": "2026-09-12",
+      "popularity": 8,
+      "stock": 33,
+      "images": [
+        "public/images/products/afterdark-signal-hoodie-1",
+        "public/images/products/afterdark-signal-hoodie-2"
+      ],
+      "cutout": "public/images/products/cutouts/afterdark-signal-hoodie.webp",
+      "garment": "public/images/products/garments/afterdark-signal-hoodie.webp",
+      "photoCredits": [
+        {
+          "photographer": "Temuujin Purevjav",
+          "source": "https://unsplash.com/photos/xwI6dZFYHCM"
+        },
+        {
+          "photographer": "Temuujin Purevjav",
+          "source": "https://unsplash.com/photos/Siy1LtpFNII"
+        }
+      ]
+    },
+    {
+      "id": "aura-03",
+      "slug": "afterdark-smoke-tee",
+      "sku": "AU-AFD-TS-001",
+      "name": "Afterdark Smoke Tee",
+      "category": "t-shirts",
+      "collection": "afterdark",
+      "price": 60,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Smoke",
+          "hex": "#5E5E5C"
+        }
+      ],
+      "shortDescription": "Oversized tee, hand-dyed black over ash, so no two come out the same.",
+      "description": "Every tee is twisted, bound and dipped by hand, so the black blooms differently across each one: heavy on one shoulder, open on the other. The cut is wide with dropped shoulders, in a 240 GSM jersey that softens with every wash while the dye stays put. Each batch is small, and when it is gone it is gone.",
+      "fit": "Oversized, dropped shoulders. Size down for a regular fit.",
+      "material": "100% cotton jersey, 240 GSM, hand-dyed",
+      "details": [
+        "Hand-dyed, every piece is unique",
+        "Dropped shoulders",
+        "Ribbed crew neck",
+        "Double-stitched hems"
+      ],
+      "care": [
+        "Wash cold and separately for the first two washes",
+        "Do not tumble dry",
+        "Dry in the shade"
+      ],
+      "tags": [
+        "dyed",
+        "oversized",
+        "black",
+        "night"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2026-09-12",
+      "popularity": 7,
+      "stock": 0,
+      "images": [
+        "public/images/products/afterdark-smoke-tee-1",
+        "public/images/products/afterdark-smoke-tee-2"
+      ],
+      "cutout": "public/images/products/cutouts/afterdark-smoke-tee.webp",
+      "garment": "public/images/products/garments/afterdark-smoke-tee.webp",
+      "photoCredits": [
+        {
+          "photographer": "Anton K Wibowo",
+          "source": "https://unsplash.com/photos/nFkDajXoJz4"
+        }
+      ]
+    },
+    {
+      "id": "aura-04",
+      "slug": "eclipse-contrast-vest",
+      "sku": "AU-ECL-JK-001",
+      "name": "Eclipse Contrast Denim Vest",
+      "category": "jackets",
+      "collection": "eclipse",
+      "price": 165,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Washed Black",
+          "hex": "#1E1E20"
+        }
+      ],
+      "shortDescription": "Black denim vest with cut-away shoulders, an offset zip and white contrast stitching.",
+      "description": "Built like a jacket, with the sleeves taken off just past the shoulder. A high funnel collar closes with an offset zip, the front is traced in white topstitching and a curved zip pocket sits on the chest. Over a long-sleeve or on its own, it turns a black outfit into a drawing.",
+      "fit": "Boxy, ends at the hip. True to size.",
+      "material": "100% cotton denim, 13 oz, washed black",
+      "details": [
+        "Offset front zip and funnel collar",
+        "White contrast topstitching",
+        "Curved zip chest pocket",
+        "Strap tabs at the shoulders"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Wash with darks",
+        "Hang dry"
+      ],
+      "tags": [
+        "denim",
+        "contrast-stitch",
+        "black",
+        "structured"
+      ],
+      "badge": null,
+      "featured": true,
+      "releasedAt": "2026-02-20",
+      "popularity": 4,
+      "stock": 9,
+      "images": [
+        "public/images/products/eclipse-contrast-vest-1",
+        "public/images/products/eclipse-contrast-vest-2"
+      ],
+      "cutout": "public/images/products/cutouts/eclipse-contrast-vest.webp",
+      "garment": "public/images/products/garments/eclipse-contrast-vest.webp",
+      "photoCredits": [
+        {
+          "photographer": "Ali Choubin",
+          "source": "https://unsplash.com/photos/brBy3WN7FbU"
+        },
+        {
+          "photographer": "Ali Choubin",
+          "source": "https://unsplash.com/photos/pm-LSky8ZAM"
+        }
+      ]
+    },
+    {
+      "id": "aura-05",
+      "slug": "eclipse-nightbloom-polo",
+      "sku": "AU-ECL-TS-001",
+      "name": "Eclipse Nightbloom Polo",
+      "category": "t-shirts",
+      "collection": "eclipse",
+      "price": 59,
+      "compareAtPrice": 85,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Black Bloom",
+          "hex": "#151515"
+        }
+      ],
+      "shortDescription": "Black knit polo printed with pale blooms on copper stems.",
+      "description": "A soft, fine-gauge knit with a knitted collar and a short placket, printed all over with pale grey flowers on copper-brown stems that only show up close. From across a room it reads as plain black, which is the point. Close through the body, with a straight hem that sits right over trousers.",
+      "fit": "Regular, close through the body. True to size.",
+      "material": "100% cotton piqué knit, printed",
+      "details": [
+        "Knitted collar and short button placket",
+        "All-over bloom print",
+        "Ribbed cuffs with a grey tip",
+        "Straight hem"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Do not tumble dry",
+        "Iron on the reverse"
+      ],
+      "tags": [
+        "graphic",
+        "print",
+        "black",
+        "collar"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2026-02-20",
+      "popularity": 5,
+      "stock": 36,
+      "images": [
+        "public/images/products/eclipse-nightbloom-polo-1",
+        "public/images/products/eclipse-nightbloom-polo-2"
+      ],
+      "cutout": "public/images/products/cutouts/eclipse-nightbloom-polo.webp",
+      "garment": "public/images/products/garments/eclipse-nightbloom-polo.webp",
+      "photoCredits": [
+        {
+          "photographer": "Naeem Ad",
+          "source": "https://unsplash.com/photos/C-S5vRoAxjk"
+        },
+        {
+          "photographer": "Naeem Ad",
+          "source": "https://unsplash.com/photos/iPRBPIG1lgk"
+        }
+      ]
+    },
+    {
+      "id": "aura-06",
+      "slug": "eclipse-denim-short",
+      "sku": "AU-ECL-PT-001",
+      "name": "Eclipse Contrast Denim Short",
+      "category": "pants",
+      "collection": "eclipse",
+      "price": 79,
+      "compareAtPrice": 110,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Washed Black",
+          "hex": "#1E1E20"
+        }
+      ],
+      "shortDescription": "Long, wide black denim shorts in the same white stitch as the Eclipse vest.",
+      "description": "Cut wide and long, landing just below the knee, in the same washed-black denim and white topstitching as the Contrast Denim Vest. A five-pocket build with a clean, wide hem. Worn with boots and socks pulled high, they look deliberate in any season.",
+      "fit": "Wide, ends below the knee. True to size.",
+      "material": "100% cotton denim, 13 oz, washed black",
+      "details": [
+        "White contrast topstitching",
+        "Five-pocket construction",
+        "Wide leg ending below the knee",
+        "Button fly"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Wash with darks",
+        "Hang dry"
+      ],
+      "tags": [
+        "denim",
+        "shorts",
+        "contrast-stitch",
+        "black"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2026-02-20",
+      "popularity": 5,
+      "stock": 27,
+      "images": [
+        "public/images/products/eclipse-denim-short-1",
+        "public/images/products/eclipse-denim-short-2"
+      ],
+      "cutout": "public/images/products/cutouts/eclipse-denim-short.webp",
+      "photoCredits": [
+        {
+          "photographer": "Christian Agbede",
+          "source": "https://unsplash.com/photos/3MRevbAozh0"
+        },
+        {
+          "photographer": "Christian Agbede",
+          "source": "https://unsplash.com/photos/EiYH9QupDls"
+        }
+      ]
+    },
+    {
+      "id": "aura-07",
+      "slug": "monolith-cloud-puffer",
+      "sku": "AU-MON-JK-001",
+      "name": "Monolith Cloud Puffer",
+      "category": "jackets",
+      "collection": "monolith",
+      "price": 320,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Cloud",
+          "hex": "#E8E1D1"
+        }
+      ],
+      "shortDescription": "Cloud-white down puffer with a high collar and black zip trims.",
+      "description": "Wide horizontal baffles filled with responsibly sourced down, a stand collar that rises to the chin and a matte shell in soft cloud white. Black zips run up the front and down the chest pocket, the only hard lines on an otherwise soft shape. Warm enough for a real winter, light enough to wear open.",
+      "fit": "Relaxed, hip length. True to size.",
+      "material": "Shell 100% recycled nylon; fill 90/10 responsibly sourced duck down",
+      "details": [
+        "High stand collar",
+        "Two-way front zip",
+        "Vertical zip chest pocket",
+        "Elastic cuffs"
+      ],
+      "care": [
+        "Machine wash at 30°C on a gentle cycle",
+        "Tumble dry low with dryer balls",
+        "Store uncompressed"
+      ],
+      "tags": [
+        "down",
+        "winter",
+        "cream",
+        "long-sleeve"
+      ],
+      "badge": null,
+      "featured": true,
+      "releasedAt": "2025-11-14",
+      "popularity": 7,
+      "stock": 19,
+      "images": [
+        "public/images/products/monolith-cloud-puffer-1",
+        "public/images/products/monolith-cloud-puffer-2"
+      ],
+      "cutout": "public/images/products/cutouts/monolith-cloud-puffer.webp",
+      "garment": "public/images/products/garments/monolith-cloud-puffer.webp",
+      "photoCredits": [
+        {
+          "photographer": "Brian Lawson",
+          "source": "https://unsplash.com/photos/XSzcTNYvbr4"
+        },
+        {
+          "photographer": "Brian Lawson",
+          "source": "https://unsplash.com/photos/ESlWJQg7Y-M"
+        }
+      ]
+    },
+    {
+      "id": "aura-08",
+      "slug": "monolith-mock-neck-knit",
+      "sku": "AU-MON-HD-001",
+      "name": "Monolith Mock-Neck Knit",
+      "category": "hoodies",
+      "collection": "monolith",
+      "price": 125,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#B8BBBF"
+        }
+      ],
+      "shortDescription": "Fine ribbed knit with a soft mock neck, cut close to the body.",
+      "description": "A fine-gauge rib in grey heather, knitted with a short mock neck that sits flat under a jacket collar. It fits close through the chest and arms, so it layers under the Cloud Puffer without bulk, and the cotton-merino blend stays light against the skin.",
+      "fit": "Slim. Size up for a relaxed fit.",
+      "material": "70% cotton, 30% merino wool fine rib",
+      "details": [
+        "Mock neck",
+        "Fine ribbed knit",
+        "Fully fashioned shoulders",
+        "Ribbed cuffs and hem"
+      ],
+      "care": [
+        "Hand wash cold or on a wool cycle",
+        "Dry flat",
+        "Fold, never hang"
+      ],
+      "tags": [
+        "knit",
+        "grey",
+        "layering",
+        "long-sleeve"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2025-11-14",
+      "popularity": 5,
+      "stock": 31,
+      "images": [
+        "public/images/products/monolith-mock-neck-knit-1",
+        "public/images/products/monolith-mock-neck-knit-2"
+      ],
+      "cutout": "public/images/products/cutouts/monolith-mock-neck-knit.webp",
+      "garment": "public/images/products/garments/monolith-mock-neck-knit.webp",
+      "photoCredits": [
+        {
+          "photographer": "McFollis",
+          "source": "https://unsplash.com/photos/HS0wUQBCmxg"
+        },
+        {
+          "photographer": "McFollis",
+          "source": "https://unsplash.com/photos/jpCgOwwZYmc"
+        }
+      ]
+    },
+    {
+      "id": "aura-09",
+      "slug": "monolith-crease-track-pant",
+      "sku": "AU-MON-PT-001",
+      "name": "Monolith Crease Track Pant",
+      "category": "pants",
+      "collection": "monolith",
+      "price": 120,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Ecru",
+          "hex": "#ECE5D5"
+        }
+      ],
+      "shortDescription": "Ecru track pant with a sewn front crease and a soft twill drape.",
+      "description": "Built like a track pant and finished like a trouser: an elastic waist, slanted side pockets and a crease sewn down the front of each leg, in an ecru twill with a soft sheen. The leg falls straight and stops just above the shoe. With the Mock-Neck Knit it makes a quiet, all-pale uniform.",
+      "fit": "Straight, mid-rise. True to size.",
+      "material": "65% polyester, 35% cotton twill",
+      "details": [
+        "Elastic waist with an inner drawcord",
+        "Sewn front crease",
+        "Slanted side pockets",
+        "Straight leg"
+      ],
+      "care": [
+        "Machine wash at 30°C",
+        "Hang dry",
+        "Cool iron"
+      ],
+      "tags": [
+        "track",
+        "ecru",
+        "full-length",
+        "set"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2025-11-14",
+      "popularity": 6,
+      "stock": 42,
+      "images": [
+        "public/images/products/monolith-crease-track-pant-1",
+        "public/images/products/monolith-crease-track-pant-2"
+      ],
+      "cutout": "public/images/products/cutouts/monolith-crease-track-pant.webp",
+      "garment": "public/images/products/garments/monolith-crease-track-pant.webp",
+      "photoCredits": [
+        {
+          "photographer": "McFollis",
+          "source": "https://unsplash.com/photos/Gxb2uvFPb-Y"
+        },
+        {
+          "photographer": "McFollis",
+          "source": "https://unsplash.com/photos/B3jkRDL50A8"
+        }
+      ]
+    },
+    {
+      "id": "aura-10",
+      "slug": "aura-core-hoodie",
+      "sku": "AU-COR-HD-001",
+      "name": "Aura Core Hoodie",
+      "category": "hoodies",
+      "collection": "aura-core",
+      "price": 110,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#111113"
+        }
+      ],
+      "shortDescription": "Heavyweight black hoodie with a hood that holds its shape. The one you wear every day.",
+      "description": "480 GSM fleece, brushed on the inside, with a double-layer hood that stands up instead of falling flat. Dropped shoulders, a roomy body and ribbed cuffs that keep the sleeves where you push them. No logo on the front and nothing to date it: just weight, shape and a black that stays black.",
+      "fit": "Oversized. Size down for a closer fit.",
+      "material": "80% cotton, 20% recycled polyester brushed fleece, 480 GSM",
+      "details": [
+        "Double-layer hood with flat drawcords",
+        "Kangaroo pocket",
+        "Dropped shoulders",
+        "Thick ribbed cuffs and hem"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Do not tumble dry",
+        "Dry flat to keep the length"
+      ],
+      "tags": [
+        "fleece",
+        "hood",
+        "heavyweight",
+        "black",
+        "long-sleeve"
+      ],
+      "badge": null,
+      "featured": true,
+      "releasedAt": "2025-11-14",
+      "popularity": 10,
+      "stock": 88,
+      "images": [
+        "public/images/products/aura-core-hoodie-1",
+        "public/images/products/aura-core-hoodie-2"
+      ],
+      "cutout": "public/images/products/cutouts/aura-core-hoodie.webp",
+      "cutoutFit": "fill",
+      "photoCredits": [
+        {
+          "photographer": "Bien'arts",
+          "source": "https://unsplash.com/photos/pYz9vC-3eeo"
+        },
+        {
+          "photographer": "Bien'arts",
+          "source": "https://unsplash.com/photos/2hsBu0Wr2UY"
+        }
+      ]
+    },
+    {
+      "id": "aura-11",
+      "slug": "aura-core-drip-tee",
+      "sku": "AU-COR-TS-001",
+      "name": "Aura Core Drip Tee",
+      "category": "t-shirts",
+      "collection": "aura-core",
+      "price": 65,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Black / White",
+          "hex": "#111111"
+        }
+      ],
+      "shortDescription": "Black and white heavyweight tee with a painted drip rising from the hem.",
+      "description": "A black body with white sleeves, a rose-pink rib at the neck and white paint strokes that climb up from the hem as if the shirt had been dipped. Screen-printed from a hand-painted original on a 260 GSM jersey, with a boxy, slightly cropped cut.",
+      "fit": "Boxy, slightly cropped. True to size.",
+      "material": "100% cotton jersey, 260 GSM",
+      "details": [
+        "Contrast white sleeves",
+        "Rose-pink collar rib",
+        "Screen-printed drip graphic",
+        "Boxy, cropped body"
+      ],
+      "care": [
+        "Machine wash at 30°C inside out",
+        "Do not iron the print",
+        "Dry flat"
+      ],
+      "tags": [
+        "graphic",
+        "print",
+        "heavyweight",
+        "boxy"
+      ],
+      "badge": null,
+      "featured": true,
+      "releasedAt": "2025-11-14",
+      "popularity": 9,
+      "stock": 64,
+      "images": [
+        "public/images/products/aura-core-drip-tee-1",
+        "public/images/products/aura-core-drip-tee-2"
+      ],
+      "cutout": "public/images/products/cutouts/aura-core-drip-tee.webp",
+      "garment": "public/images/products/garments/aura-core-drip-tee.webp",
+      "photoCredits": [
+        {
+          "photographer": "Good Faces",
+          "source": "https://unsplash.com/photos/7larsYzClSU"
+        },
+        {
+          "photographer": "Good Faces",
+          "source": "https://unsplash.com/photos/VTWgwQLVpW8"
+        }
+      ]
+    },
+    {
+      "id": "aura-12",
+      "slug": "aura-core-baggy-jean",
+      "sku": "AU-COR-PT-001",
+      "name": "Aura Core Baggy Jean",
+      "category": "pants",
+      "collection": "aura-core",
+      "price": 140,
+      "compareAtPrice": null,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Light Wash",
+          "hex": "#9FB7CF"
+        }
+      ],
+      "shortDescription": "Light-wash baggy jeans with a wide leg that stacks over trainers.",
+      "description": "Our everyday jean, cut wide from the hip and long enough to stack at the ankle, in a rigid light-wash denim that fades the way you wear it. A classic five-pocket build, a button fly and a mid-rise that sits comfortably without a belt.",
+      "fit": "Baggy, mid-rise. Take your usual size.",
+      "material": "100% cotton rigid denim, 12 oz",
+      "details": [
+        "Wide, straight baggy leg",
+        "Five-pocket construction",
+        "Button fly",
+        "Long inseam that stacks at the ankle"
+      ],
+      "care": [
+        "Wash rarely, cold and inside out",
+        "Hang dry",
+        "Expect natural fading"
+      ],
+      "tags": [
+        "denim",
+        "baggy",
+        "light-wash",
+        "full-length"
+      ],
+      "badge": null,
+      "featured": false,
+      "releasedAt": "2025-11-14",
+      "popularity": 9,
+      "stock": 47,
+      "images": [
+        "public/images/products/aura-core-baggy-jean-1",
+        "public/images/products/aura-core-baggy-jean-2"
+      ],
+      "cutout": "public/images/products/cutouts/aura-core-baggy-jean.webp",
+      "photoCredits": [
+        {
+          "photographer": "Prateek Saxena",
+          "source": "https://unsplash.com/photos/6hRemRxAfiY"
+        },
+        {
+          "photographer": "Prateek Saxena",
+          "source": "https://unsplash.com/photos/zAOU1EHLSsU"
+        }
+      ]
+    }
+  ]
+}
