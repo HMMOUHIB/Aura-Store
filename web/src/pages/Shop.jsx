@@ -74,7 +74,13 @@ export default function Shop() {
       {collection ? (
         <section className="col-hero" aria-labelledby="shop-title">
           <div className="col-hero-media">
-            {collection.video ? <LazyVideo video={collection.video} poster={collection.cover?.src} label={`${collection.name} campaign film`} /> : <Img image={collection.cover} priority sizes="100vw" />}
+            {collection.video ? <LazyVideo video={collection.video} poster={collection.cover?.src} label={`${collection.name} campaign film`} /> : (
+              <>
+                {/* the covers are portrait shots: a blurred copy fills the wide banner, the photo itself stands whole on the right */}
+                <Img image={collection.cover} sizes="40vw" className="col-hero-backdrop" alt="" />
+                <Img image={collection.cover} priority sizes="(min-width: 900px) 40vw, 100vw" className="col-hero-portrait" />
+              </>
+            )}
           </div>
           <div className="col-hero-shade" aria-hidden="true" />
           <div className="wrap col-hero-inner">

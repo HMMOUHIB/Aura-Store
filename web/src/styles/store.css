@@ -250,6 +250,14 @@
 .col-hero { position: relative; height: min(78vh, 780px); min-height: 520px; margin-top: calc(var(--header-h) * -1); display: flex; align-items: flex-end; overflow: hidden; margin-bottom: clamp(32px, 5vw, 64px); }
 .col-hero-media { position: absolute; inset: 0; }
 .col-hero-media .img, .col-hero-media .video { height: 100%; }
+.col-hero-backdrop { position: absolute; inset: 0; height: 100%; background: transparent; }
+.col-hero-backdrop img { filter: blur(48px) saturate(1.15) brightness(0.55); transform: scale(1.25); }
+.col-hero-portrait { position: absolute; top: 0; right: 0; bottom: 0; width: auto; height: 100%; aspect-ratio: 4 / 5; background: transparent;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.col-hero-portrait img { object-position: center 20%; }
+@media (min-width: 1440px) { .col-hero-portrait { right: max(0px, calc((100vw - 1440px) / 2)); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 80%, transparent); } }
+/* phones: the banner is nearly portrait already, so the photo fills it, framed on the face */
+@media (max-width: 899px) { .col-hero-backdrop { display: none; } .col-hero-portrait { inset: 0; width: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; } }
 .col-hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 2%, rgba(9, 9, 10, 0.25) 55%, rgba(9, 9, 10, 0.5)), radial-gradient(50% 60% at 20% 90%, color-mix(in srgb, var(--c-accent) 28%, transparent), transparent 70%); }
 .col-hero-inner { position: relative; display: grid; gap: 18px; padding-bottom: clamp(32px, 6vh, 64px); }
 .col-hero-copy { display: grid; gap: 10px; max-width: 56ch; }
