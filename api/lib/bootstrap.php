@@ -59,6 +59,9 @@ function db(): PDO
             if (!is_file($file) || file_get_contents($file) !== $ca) file_put_contents($file, $ca);
             $ca = $file;
         }
+        // the container start script copies a root-only secret file here for the www-data workers
+        if (!is_readable($ca) && is_readable('/usr/local/etc/aura-db-ca.pem')) $ca = '/usr/local/etc/aura-db-ca.pem';
+        if (!is_readable($ca)) error_log('[aura api] database: CA file not readable: ' . $ca);
         $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
         $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
     }
