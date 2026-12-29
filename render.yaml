@@ -19,7 +19,7 @@ services:
       - key: DB_NAME
         value: aura_store
       - key: DB_USER
-        value: false
+        sync: false
       - key: DB_PASSWORD
         sync: false
       # Aiven's CA certificate, added as a Secret File named aiven-ca.pem
